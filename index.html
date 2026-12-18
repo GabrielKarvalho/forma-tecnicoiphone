@@ -314,6 +314,8 @@ footer .legal-note{margin-top:14px;font-size:11px;color:rgba(255,255,255,.5)}
 /* imagens reais */
 .hero-img{display:block;width:100%;max-width:672px;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
 .mq-img{height:288px;width:auto;flex-shrink:0;border-radius:16px;box-shadow:var(--shadow-card);background:#fff}
+.mq-img.mq-phone{height:380px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(9,17,35,.28))}
+@media(min-width:768px){.mq-img.mq-phone{height:460px}}
 @media(min-width:768px){.mq-img{height:320px}}
 .cert-img{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px}
 .raffle-img-wrap{display:block;max-width:720px;margin:36px auto 0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-pop);transition:transform .35s var(--ease)}
@@ -667,11 +669,12 @@ const CONTENT = {
     ["apostila-5.webp","Página da apostila: Bateria e calibração"]
   ],
   aulas: [
-    ["video-1.webp","Área de aulas no celular: Montando a bancada em casa"],
-    ["video-2.webp","Aula 04: Abrindo o iPhone sem trincar"],
-    ["video-3.webp","Aula 09: Troca de tela completa"],
-    ["video-4.webp","Aula 14: Trocando a bateria"],
-    ["video-5.webp","Aula 18: Conector de carga"]
+    ["aula-app-1.webp","Tela real do app: lista de módulos do curso"],
+    ["aula-app-2.webp","Tela real do app: Módulo 5, Troca de Tela"],
+    ["aula-app-3.webp","Tela real do app: módulos de diagnóstico, tela, bateria e negócio"],
+    ["aula-app-4.webp","Tela real do app: Módulo 6, Troca de Bateria"],
+    ["aula-app-5.webp","Tela real do app: Módulo 7, Outros Reparos"],
+    ["aula-app-6.webp","Tela real do app: Módulo 4, Diagnóstico de Defeitos"]
   ],
   depoimentos: [
     ["Lucas M.","São Paulo, SP","Nunca tinha aberto um celular. Na segunda semana troquei a bateria do meu iPhone sozinho. Já fiz 3 consertos para amigos!","#092482"],
@@ -712,7 +715,7 @@ const imgTag = (src, alt, cls) => `<img class="${cls}" src="${src}" alt="${alt}"
 const apost = CONTENT.apostilas.map(([src,alt]) => imgTag(src, alt, "mq-img")).join("");
 $("apostilas").innerHTML = apost + apost;
 
-const aulas = CONTENT.aulas.map(([src,alt]) => imgTag(src, alt, "mq-img")).join("");
+const aulas = CONTENT.aulas.map(([src,alt]) => `<img class="mq-img mq-phone" src="${src}" alt="${alt}" decoding="async" width="324" height="700" />`).join("");
 $("aulas").innerHTML = aulas + aulas;
 
 const stars5 = `<div class="stars">${icon("star").repeat(5)}</div>`;
