@@ -616,9 +616,8 @@ src="https://www.facebook.com/tr?id=1126461060235843&ev=PageView&noscript=1"
     <div class="glass reveal-on-scroll">
       <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
       <div class="approved">APROVADO POR MILHARES</div>
-      <div class="people" id="people"></div>
-      <div class="big-number">MAIS DE <span class="text-electric">3.000</span> ALUNOS COM CURSO COMPLETO</div>
-      <div class="big-sub">Pessoas reais transformando suas vidas</div>
+      <div class="big-number">MAIS DE <span class="text-electric">1.000</span> ALUNOS COM CURSO COMPLETO</div>
+      <div class="big-sub">Alunos que já aprenderam a consertar celulares em casa</div>
     </div>
   </div>
 </section>
@@ -879,7 +878,6 @@ const cover = (b,i) => `<img class="cover-img" src="bonus-${i+1}.webp" alt="Capa
 $("covers6").innerHTML = CONTENT.bonus.slice(0,6).map(cover).join("");
 $("covers10").innerHTML = CONTENT.bonus.map(cover).join("");
 $("bonus-list").innerHTML = CONTENT.bonus.map(b => `<li>${b}</li>`).join("");
-$("people").innerHTML = Array.from({length:8}, () => `<div class="person">${icon("user")}</div>`).join("");
 
 $("faq").innerHTML = CONTENT.faq.map(([q,a],i) => `
   <div class="faq-item reveal-on-scroll">
