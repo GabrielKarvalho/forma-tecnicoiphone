@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" as="image" href="hero-mockup.webp" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" href="vsl-capa.webp" type="image/webp" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -474,7 +474,7 @@ src="https://www.facebook.com/tr?id=1126461060235843&ev=PageView&noscript=1"
     <p class="lead short">Mesmo que você nunca tenha aberto um celular, aprenda <strong>com videoaulas práticas, passo a passo,</strong> a trocar tela, bateria, conector de carga e câmera, montando sua bancada <strong>na mesa da sua casa.</strong></p>
 
     <div class="vsl">
-      <video id="vslVideo" src="vsl-47.mp4" poster="vsl-capa.jpg" playsinline preload="metadata" aria-label="Vídeo de apresentação da Formação Técnico em iPhone"></video>
+      <video id="vslVideo" src="vsl-47.mp4" poster="vsl-capa.webp" playsinline preload="metadata" aria-label="Vídeo de apresentação da Formação Técnico em iPhone"></video>
       <button type="button" class="vsl-cover" id="vslUnmute" aria-label="Assistir ao vídeo com som">
         <span class="yt-play"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3S12.7.3 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
         <span class="yt-hint"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M12 2 22 16H2z" fill="#FECA00" stroke="#08152c" stroke-width="2" stroke-linejoin="round"/></svg><span>Clique para assistir</span></span>
@@ -859,11 +859,11 @@ $("para-quem").innerHTML = CONTENT.paraQuem.map(t =>
 $("aprender").innerHTML = CONTENT.aprender.map(t =>
   `<div class="feature reveal-on-scroll"><span class="icon-circle icon-electric">${icon("wrench")}</span><p>${t}</p></div>`).join("");
 
-const imgTag = (src, alt, cls) => `<img class="${cls}" src="${src}" alt="${alt}" decoding="async" width="900" height="900" />`;
+const imgTag = (src, alt, cls) => `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" decoding="async" width="900" height="900" />`;
 const apost = CONTENT.apostilas.map(([src,alt]) => imgTag(src, alt, "mq-img")).join("");
 $("apostilas").innerHTML = apost + apost;
 
-const aulas = CONTENT.aulas.map(([src,alt]) => `<img class="mq-img mq-phone" src="${src}" alt="${alt}" decoding="async" width="324" height="700" />`).join("");
+const aulas = CONTENT.aulas.map(([src,alt]) => `<img class="mq-img mq-phone" src="${src}" alt="${alt}" loading="lazy" decoding="async" width="324" height="700" />`).join("");
 $("aulas").innerHTML = aulas + aulas;
 
 const stars5 = `<div class="stars">${icon("star").repeat(5)}</div>`;
