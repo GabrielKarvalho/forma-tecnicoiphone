@@ -18,5 +18,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/oferta-47",
+      "destination": "/oferta-47.html"
+    }
   ]
 }
